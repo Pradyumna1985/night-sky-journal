@@ -1,0 +1,1599 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    position: relative;
+    --color-ink: theme("colors.ink");
+    --color-night: theme("colors.night-blue");
+    --color-moon: theme("colors.moon-silver");
+    --color-muted: theme("colors.muted-moon");
+    --color-gold: theme("colors.star-gold");
+    --color-violet: theme("colors.soft-violet");
+    --color-mist-teal: theme("colors.mist-teal");
+    --color-border: theme("colors.sky-line");
+    --color-glass: theme("colors.glass-navy");
+    --starfield-star: theme("colors.star-gold");
+    color-scheme: dark;
+    font-size: 100%;
+    scroll-behavior: smooth;
+  }
+
+  :root[data-text-size="small"] {
+    font-size: 90%;
+  }
+
+  :root[data-text-size="large"] {
+    font-size: 110%;
+  }
+
+  :root[data-contrast="high"] {
+    --color-moon: #ffffff;
+    --color-muted: #f4f5ff;
+    --color-border: rgba(255, 255, 255, 0.55);
+    --color-glass: rgba(5, 8, 22, 0.96);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-width: 320px;
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-moon);
+    font-family: theme("fontFamily.body");
+    font-size: 1.125rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    color: inherit;
+    font: inherit;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [role="switch"]:focus-visible,
+  [role="radio"]:focus-visible,
+  [role="slider"]:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: rgba(255, 217, 138, 0.32);
+    color: #ffffff;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: max(0.75rem, env(safe-area-inset-top));
+  left: 0.75rem;
+  padding: 0.7rem 1rem;
+  transform: translateY(-180%);
+  border: 1px solid var(--color-gold);
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: #ffffff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+main:focus {
+  outline: none;
+}
+
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 100svh;
+  min-height: 100dvh;
+  overflow: clip;
+  padding:
+    max(1.15rem, env(safe-area-inset-top))
+    max(1.25rem, env(safe-area-inset-right))
+    max(1.15rem, env(safe-area-inset-bottom))
+    max(1.25rem, env(safe-area-inset-left));
+  background-color: var(--color-ink);
+  background-image: theme("backgroundImage.hero");
+}
+
+.sky-rotation {
+  position: absolute;
+  z-index: -3;
+  inset: -18%;
+  pointer-events: none;
+  transform-origin: center;
+}
+
+.starfield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.hero-haze {
+  position: absolute;
+  z-index: -2;
+  inset: -12%;
+  pointer-events: none;
+}
+
+.hero-haze > div {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-haze-one > div {
+  background:
+    radial-gradient(ellipse at 24% 27%, rgba(106, 85, 148, 0.12), transparent 34%),
+    radial-gradient(ellipse at 76% 52%, rgba(70, 79, 145, 0.13), transparent 36%);
+}
+
+.hero-haze-two > div {
+  background:
+    radial-gradient(ellipse at 51% 74%, rgba(111, 86, 147, 0.14), transparent 34%),
+    radial-gradient(ellipse at 68% 16%, rgba(72, 84, 148, 0.12), transparent 26%);
+}
+
+.hero-vignette {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 8, 22, 0.38), transparent 24%, transparent 74%, rgba(5, 8, 22, 0.4)),
+    radial-gradient(ellipse at center, transparent 32%, rgba(5, 8, 22, 0.42) 100%);
+  pointer-events: none;
+}
+
+.hero-header,
+.hero-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-header {
+  min-height: 3.25rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--color-moon);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  text-decoration: none;
+}
+
+.brand-star {
+  color: var(--color-gold);
+  font-size: 1.35rem;
+  filter: drop-shadow(0 0 0.8rem rgba(255, 217, 138, 0.5));
+}
+
+.settings-trigger {
+  display: inline-flex;
+  min-width: 3rem;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: rgba(10, 16, 41, 0.58);
+  color: var(--color-moon);
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+  backdrop-filter: blur(14px);
+}
+
+.settings-trigger:hover {
+  border-color: rgba(255, 217, 138, 0.65);
+  background: rgba(20, 26, 58, 0.82);
+  box-shadow: 0 0 1.5rem rgba(255, 217, 138, 0.1);
+}
+
+.settings-trigger-icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+  color: var(--color-gold);
+}
+
+.settings-trigger-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.hero-copy {
+  position: relative;
+  display: flex;
+  width: min(100%, 70rem);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  padding-block: clamp(2.25rem, 7vh, 5.25rem);
+  text-align: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 clamp(1rem, 2.5vh, 1.75rem);
+  color: var(--color-gold);
+  font-size: clamp(0.8rem, 1.3vw, 0.95rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+  width: clamp(1.5rem, 4vw, 3.3rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold));
+  content: "";
+}
+
+.hero-eyebrow::after {
+  transform: rotate(180deg);
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--color-moon);
+  font-family: theme("fontFamily.display");
+  font-size: clamp(3.25rem, 9.7vw, 8.25rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.91;
+  text-wrap: balance;
+}
+
+.hero-title-accent {
+  margin-top: 0.12em;
+  color: var(--color-gold);
+  font-style: italic;
+  font-weight: 500;
+  text-shadow: 0 0 2.4rem rgba(255, 217, 138, 0.2);
+}
+
+.hero-tagline {
+  margin: clamp(1.25rem, 3.4vh, 2.1rem) 0 0;
+  color: var(--color-moon);
+  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.45;
+}
+
+.hero-rule {
+  width: 3.6rem;
+  height: 1px;
+  margin-block: clamp(1.1rem, 2.7vh, 1.7rem);
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  transform-origin: center;
+}
+
+.hero-intro {
+  width: min(100%, 34rem);
+  margin: 0;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.75;
+  text-wrap: balance;
+}
+
+.hero-footer {
+  min-height: 3.4rem;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  letter-spacing: 0.025em;
+}
+
+.hero-footnote,
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.footnote-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--color-gold);
+  box-shadow: 0 0 0.8rem rgba(255, 217, 138, 0.55);
+}
+
+.footnote-star {
+  color: var(--color-gold);
+  font-size: 1.25rem;
+}
+
+.scroll-cue {
+  flex-direction: column;
+  gap: 0.1rem;
+  color: var(--color-moon);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.scroll-cue svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--color-gold);
+}
+
+.glass-card {
+  border: 1px solid var(--color-border);
+  background:
+    theme("backgroundImage.glass-surface"),
+    var(--color-glass);
+  box-shadow:
+    0 1.5rem 5rem rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(22px);
+}
+
+.settings-overlay {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  background: rgba(3, 5, 16, 0.74);
+  backdrop-filter: blur(7px);
+}
+
+.settings-dialog {
+  position: fixed;
+  z-index: 51;
+  top: 50%;
+  left: 50%;
+  width: min(calc(100vw - 2rem), 34rem);
+  max-height: min(92dvh, 46rem);
+  overflow-y: auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-radius: 1.4rem;
+  color: var(--color-moon);
+  outline: none;
+  translate: -50% -50%;
+  overscroll-behavior: contain;
+}
+
+.settings-dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.settings-dialog-title {
+  display: block;
+  margin: 0;
+  font-family: theme("fontFamily.display");
+  font-size: clamp(1.75rem, 5vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.settings-dialog-description {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.icon-button {
+  display: inline-grid;
+  width: 2.9rem;
+  height: 2.9rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-moon);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.icon-button svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.settings-dialog-content {
+  display: grid;
+  gap: 0;
+}
+
+.setting-block,
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.setting-block {
+  align-items: flex-start;
+}
+
+.setting-heading,
+.setting-row-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.setting-title {
+  color: var(--color-moon);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.setting-description {
+  color: var(--color-muted);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.text-size-control {
+  display: inline-flex;
+  flex: none;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: rgba(5, 8, 22, 0.44);
+}
+
+.text-size-option {
+  display: inline-grid;
+  min-width: 2.8rem;
+  min-height: 2.8rem;
+  place-items: center;
+  padding: 0.2rem 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.text-size-option[data-state="on"] {
+  background: rgba(255, 217, 138, 0.16);
+  color: var(--color-gold);
+  box-shadow: inset 0 0 0 1px rgba(255, 217, 138, 0.35);
+}
+
+.sky-tooltip {
+  z-index: 70;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  background: var(--color-ink);
+  color: var(--color-moon);
+  font-size: 0.85rem;
+  line-height: 1.3;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
+}
+
+.sky-tooltip-arrow {
+  fill: var(--color-ink);
+}
+
+.setting-block-range {
+  display: grid;
+  justify-content: stretch;
+  gap: 0.6rem;
+}
+
+.sky-slider-group {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.sky-slider {
+  position: relative;
+  display: flex;
+  width: min(100%, 22rem);
+  height: 2.9rem;
+  flex: 1;
+  align-items: center;
+  touch-action: none;
+  user-select: none;
+}
+
+.sky-slider-track {
+  position: relative;
+  height: 0.35rem;
+  flex: 1;
+  border-radius: 999px;
+  background: rgba(232, 234, 246, 0.22);
+}
+
+.sky-slider-range {
+  position: absolute;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-gold);
+}
+
+.sky-slider-thumb {
+  display: block;
+  width: 2.55rem;
+  height: 2.55rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  background: theme("colors.deep-indigo");
+  box-shadow: 0 0 1.2rem rgba(255, 217, 138, 0.18);
+}
+
+.sky-slider-value {
+  min-width: 3.4rem;
+  color: var(--color-gold);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-align: right;
+}
+
+.sky-switch {
+  position: relative;
+  display: inline-flex;
+  width: 3.25rem;
+  height: 2.75rem;
+  flex: none;
+  align-items: center;
+  padding: 0.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.sky-switch[data-state="checked"] {
+  border-color: var(--color-gold);
+  background: rgba(255, 217, 138, 0.26);
+}
+
+.sky-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.sky-switch-thumb {
+  display: block;
+  width: 1.72rem;
+  height: 1.72rem;
+  border-radius: 50%;
+  background: var(--color-moon);
+  box-shadow: 0 1px 0.5rem rgba(0, 0, 0, 0.22);
+  transition: transform 180ms ease;
+  transform: translateX(0);
+}
+
+.sky-switch[data-state="checked"] .sky-switch-thumb {
+  background: var(--color-gold);
+  transform: translateX(0.55rem);
+}
+
+.settings-saved-note {
+  min-height: 3rem;
+  margin: 1rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (max-width: 639px) {
+  .hero-section {
+    padding-inline:
+      max(1.1rem, env(safe-area-inset-left))
+      max(1.1rem, env(safe-area-inset-right));
+  }
+
+  .hero-header {
+    min-height: 3rem;
+  }
+
+  .brand-mark {
+    gap: 0.48rem;
+    font-size: 0.9rem;
+  }
+
+  .settings-trigger {
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+  }
+
+  .settings-trigger-label {
+    display: none;
+  }
+
+  .hero-copy {
+    padding-block: 2rem 2.4rem;
+  }
+
+  .hero-title {
+    font-size: clamp(3.2rem, 14vw, 5.3rem);
+  }
+
+  .hero-eyebrow {
+    letter-spacing: 0.14em;
+  }
+
+  .hero-intro {
+    max-width: 27rem;
+    font-size: 1.05rem;
+    line-height: 1.62;
+  }
+
+  .hero-footer {
+    min-height: 4.4rem;
+    justify-content: center;
+  }
+
+  .hero-footnote {
+    display: none;
+  }
+
+  .scroll-cue {
+    font-size: 0.9rem;
+  }
+
+  .settings-dialog {
+    top: auto;
+    bottom: max(0.55rem, env(safe-area-inset-bottom));
+    left: 50%;
+    width: calc(100vw - 1.1rem - env(safe-area-inset-left) - env(safe-area-inset-right));
+    max-height: 88dvh;
+    padding: 1.15rem 1.15rem max(1.15rem, env(safe-area-inset-bottom));
+    border-radius: 1.5rem 1.5rem 1.15rem 1.15rem;
+    translate: -50% 0;
+  }
+
+  .settings-dialog::before {
+    display: block;
+    width: 2.8rem;
+    height: 0.25rem;
+    margin: -0.28rem auto 1.15rem;
+    border-radius: 999px;
+    background: rgba(232, 234, 246, 0.35);
+    content: "";
+  }
+
+  .settings-dialog-heading {
+    padding-bottom: 1rem;
+  }
+
+  .setting-block,
+  .setting-row {
+    gap: 0.7rem;
+    padding-block: 0.95rem;
+  }
+
+  .setting-description {
+    font-size: 0.91rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-section {
+    padding-inline:
+      max(0.85rem, env(safe-area-inset-left))
+      max(0.85rem, env(safe-area-inset-right));
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 13.5vw, 3.7rem);
+  }
+
+  .hero-tagline {
+    font-size: 1.08rem;
+  }
+
+  .hero-intro {
+    font-size: 1rem;
+  }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .hero-section {
+    padding-block:
+      max(0.65rem, env(safe-area-inset-top))
+      max(0.65rem, env(safe-area-inset-bottom));
+  }
+
+  .hero-copy {
+    padding-block: 0.5rem;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 0.65rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.7rem, 7vw, 4.3rem);
+  }
+
+  .hero-tagline {
+    margin-top: 0.75rem;
+    font-size: 1.05rem;
+  }
+
+  .hero-rule {
+    margin-block: 0.65rem;
+  }
+
+  .hero-intro {
+    max-width: 38rem;
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .hero-footer {
+    min-height: 2.5rem;
+  }
+}
+
+@media (hover: none) {
+  .settings-trigger:hover,
+  .icon-button:hover {
+    border-color: var(--color-border);
+    background: initial;
+    box-shadow: none;
+    color: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.page-shell {
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  background-color: theme("colors.ink");
+}
+
+.season-section {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 128svh;
+  align-items: center;
+  overflow: clip;
+  padding:
+    clamp(6rem, 12vh, 9rem)
+    max(5.25rem, calc(env(safe-area-inset-right) + 4rem))
+    clamp(7rem, 15vh, 10rem)
+    max(2rem, env(safe-area-inset-left));
+  scroll-margin-top: 1rem;
+}
+
+.season-section::before,
+.season-section::after {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  left: 0;
+  height: 12rem;
+  pointer-events: none;
+  content: "";
+}
+
+.season-section::before {
+  top: 0;
+  background: linear-gradient(180deg, rgba(5, 8, 22, 0.5), transparent);
+}
+
+.season-section::after {
+  bottom: 0;
+  height: 16rem;
+  background: linear-gradient(180deg, transparent, rgba(5, 8, 22, 0.25));
+}
+
+.season-layer {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+.season-layer-far {
+  opacity: 0.76;
+}
+
+.season-layer-near {
+  opacity: 0.53;
+}
+
+.season-layer-nebula {
+  opacity: 0.82;
+}
+
+.season-far-stars,
+.season-near-stars,
+.season-nebula-glow {
+  position: absolute;
+  inset: 0;
+}
+
+.season-far-stars {
+  background-image:
+    radial-gradient(1.4px 1.4px at 8% 18%, rgba(232, 234, 246, 0.75) 0 55%, transparent 80%),
+    radial-gradient(1px 1px at 19% 63%, rgba(255, 217, 138, 0.6) 0 55%, transparent 80%),
+    radial-gradient(1.2px 1.2px at 31% 33%, rgba(232, 234, 246, 0.7) 0 55%, transparent 80%),
+    radial-gradient(1px 1px at 47% 13%, rgba(167, 160, 255, 0.68) 0 55%, transparent 80%),
+    radial-gradient(1.2px 1.2px at 61% 72%, rgba(232, 234, 246, 0.74) 0 55%, transparent 80%),
+    radial-gradient(1px 1px at 76% 28%, rgba(255, 217, 138, 0.58) 0 55%, transparent 80%),
+    radial-gradient(1.3px 1.3px at 91% 52%, rgba(232, 234, 246, 0.7) 0 55%, transparent 80%);
+  background-size: 41rem 33rem;
+  background-position: 0 0;
+}
+
+.season-near-stars {
+  background-image:
+    radial-gradient(2px 2px at 14% 44%, rgba(255, 217, 138, 0.76) 0 45%, transparent 80%),
+    radial-gradient(1.8px 1.8px at 42% 68%, rgba(232, 234, 246, 0.78) 0 45%, transparent 80%),
+    radial-gradient(1.8px 1.8px at 68% 24%, rgba(167, 160, 255, 0.74) 0 45%, transparent 80%),
+    radial-gradient(2px 2px at 87% 76%, rgba(232, 234, 246, 0.8) 0 45%, transparent 80%);
+  background-size: 35rem 29rem;
+  background-position: 11rem 8rem;
+}
+
+.season-nebula-glow {
+  background:
+    radial-gradient(ellipse at 17% 44%, rgba(118, 120, 192, 0.13), transparent 34%),
+    radial-gradient(ellipse at 82% 31%, rgba(86, 151, 158, 0.13), transparent 36%),
+    radial-gradient(ellipse at 52% 87%, rgba(170, 121, 154, 0.12), transparent 43%);
+}
+
+.season-winter .season-nebula-glow {
+  background:
+    radial-gradient(ellipse at 73% 29%, rgba(83, 123, 198, 0.2), transparent 35%),
+    radial-gradient(ellipse at 21% 75%, rgba(110, 93, 176, 0.15), transparent 38%);
+}
+
+.season-spring .season-nebula-glow {
+  background:
+    radial-gradient(ellipse at 19% 35%, rgba(73, 170, 162, 0.18), transparent 36%),
+    radial-gradient(ellipse at 83% 80%, rgba(96, 121, 178, 0.14), transparent 39%);
+}
+
+.season-summer .season-nebula-glow {
+  background:
+    radial-gradient(ellipse at 70% 36%, rgba(127, 94, 184, 0.21), transparent 38%),
+    radial-gradient(ellipse at 25% 78%, rgba(66, 120, 167, 0.14), transparent 40%);
+}
+
+.season-autumn .season-nebula-glow {
+  background:
+    radial-gradient(ellipse at 76% 28%, rgba(196, 117, 95, 0.17), transparent 38%),
+    radial-gradient(ellipse at 25% 74%, rgba(122, 95, 166, 0.17), transparent 39%);
+}
+
+.season-layer-horizon {
+  z-index: 1;
+  inset: auto 0 0;
+  height: clamp(8rem, 27vh, 18rem);
+  opacity: 0.86;
+}
+
+.season-horizon {
+  position: absolute;
+  right: 0;
+  bottom: -0.1rem;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: theme("colors.ink");
+  fill: currentColor;
+}
+
+.season-winter .season-horizon {
+  color: #080d20;
+}
+
+.season-spring .season-horizon {
+  color: #081622;
+}
+
+.season-summer .season-horizon {
+  color: #0a0c1d;
+}
+
+.season-autumn .season-horizon {
+  color: #100d20;
+}
+
+.season-section-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: min(100%, 92rem);
+  grid-template-columns: minmax(17rem, 0.78fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  margin-inline: auto;
+}
+
+.season-copy {
+  max-width: 34rem;
+  padding-block: 2rem;
+}
+
+.season-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1rem;
+  color: var(--color-gold);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.season-eyebrow-star {
+  font-size: 1.25rem;
+  filter: drop-shadow(0 0 0.6rem rgba(255, 217, 138, 0.4));
+}
+
+.season-title {
+  margin: 0;
+  color: var(--color-moon);
+  font-family: theme("fontFamily.display");
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
+}
+
+.season-title-period {
+  color: var(--color-gold);
+  font-style: italic;
+}
+
+.season-intro {
+  max-width: 29rem;
+  margin: 1.55rem 0 0;
+  color: var(--color-muted);
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.season-months {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 2rem;
+  color: var(--color-moon);
+  font-size: 1rem;
+}
+
+.season-months-mark {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-gold);
+  font-size: 1.35rem;
+}
+
+.season-months > span:last-child {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.season-months strong {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.season-months-value {
+  color: var(--color-muted);
+}
+
+.season-map-note {
+  max-width: 29rem;
+  margin: 1.4rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.season-map-panel {
+  width: 100%;
+  min-width: 0;
+  padding: clamp(1.2rem, 2.4vw, 2rem);
+  border-radius: 1.8rem;
+}
+
+.season-map-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.season-map-kicker {
+  color: var(--color-gold);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.season-map-heading h3 {
+  margin: 0.3rem 0 0;
+  color: var(--color-moon);
+  font-family: theme("fontFamily.display");
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.season-map-count {
+  flex: none;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.constellation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.65rem, 1.2vw, 1rem);
+}
+
+.constellation-map-button {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: clamp(13.5rem, 23vw, 18rem);
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 0.7rem 0.85rem 0.85rem;
+  border: 1px solid rgba(232, 234, 246, 0.15);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(107, 105, 174, 0.11), transparent 58%),
+    rgba(7, 12, 30, 0.45);
+  color: var(--color-moon);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.constellation-map-button:hover,
+.constellation-map-button[data-active="true"] {
+  border-color: rgba(255, 217, 138, 0.52);
+  background-color: rgba(18, 22, 49, 0.78);
+  box-shadow:
+    inset 0 0 2rem rgba(255, 217, 138, 0.045),
+    0 0 2rem rgba(167, 160, 255, 0.08);
+}
+
+.constellation-map-button:focus-visible {
+  position: relative;
+  z-index: 2;
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.constellation-map-art {
+  display: grid;
+  width: min(100%, 14.5rem);
+  min-height: 8rem;
+  flex: 1;
+  place-items: center;
+  pointer-events: none;
+}
+
+.constellation-svg {
+  display: block;
+  width: 100%;
+  height: clamp(8rem, 15vw, 12.5rem);
+  overflow: visible;
+  color: var(--color-gold);
+}
+
+.constellation-line {
+  fill: none;
+  stroke: rgba(255, 217, 138, 0.68);
+  stroke-linecap: round;
+  stroke-width: 0.58;
+  filter: drop-shadow(0 0 1.6px rgba(255, 217, 138, 0.44));
+  vector-effect: non-scaling-stroke;
+}
+
+.constellation-star {
+  fill: var(--color-gold);
+  filter: drop-shadow(0 0 3px rgba(255, 217, 138, 0.78));
+}
+
+.constellation-hit-glow {
+  fill: transparent;
+  pointer-events: none;
+}
+
+.constellation-pulse {
+  fill: none;
+  stroke: rgba(255, 217, 138, 0.67);
+  stroke-width: 0.45;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.constellation-map-glow {
+  color: var(--color-violet);
+  opacity: 0.84;
+  transition: r 250ms ease;
+}
+
+.constellation-map-caption {
+  display: grid;
+  width: 100%;
+  gap: 0.18rem;
+  text-align: left;
+}
+
+.constellation-map-name {
+  color: var(--color-moon);
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.constellation-map-alt {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 0.91rem;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.constellation-tap-hint {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.constellation-map-button:hover .constellation-tap-hint,
+.constellation-map-button:focus-visible .constellation-tap-hint {
+  opacity: 1;
+}
+
+.constellation-tap-hint span {
+  color: var(--color-gold);
+  font-size: 1rem;
+}
+
+.constellation-tooltip {
+  font-size: 0.95rem;
+}
+
+.season-selection-note {
+  margin: 1rem 0 0;
+  padding: 0.8rem 0.95rem;
+  border-left: 2px solid var(--color-gold);
+  border-radius: 0 0.6rem 0.6rem 0;
+  background: rgba(255, 217, 138, 0.07);
+  color: var(--color-moon);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.season-nav-shell {
+  position: fixed;
+  z-index: 30;
+  top: 50%;
+  right: max(0.8rem, env(safe-area-inset-right));
+  translate: 0 -50%;
+  padding: 0.2rem;
+}
+
+.season-nav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  border: 1px solid rgba(232, 234, 246, 0.2);
+  border-radius: 999px;
+  background: rgba(7, 11, 28, 0.86);
+  box-shadow: 0 0.8rem 2.5rem rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+}
+
+.season-nav-vertical {
+  flex-direction: column;
+}
+
+.season-nav-horizontal {
+  flex-direction: row;
+}
+
+.season-nav-item {
+  display: inline-flex;
+  min-width: 3rem;
+  min-height: 3rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.28rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  line-height: 1;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.season-nav-vertical .season-nav-item {
+  width: 3.35rem;
+  height: 3.35rem;
+}
+
+.season-nav-item[data-state="on"] {
+  border-color: rgba(255, 217, 138, 0.48);
+  background: rgba(255, 217, 138, 0.13);
+  color: var(--color-gold);
+}
+
+.season-nav-dot {
+  display: block;
+  width: 0.58rem;
+  height: 0.58rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0.8rem currentColor;
+}
+
+.season-nav-item[data-state="off"] .season-nav-dot {
+  background: transparent;
+  box-shadow: none;
+}
+
+.season-nav-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.season-nav-vertical .season-nav-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.season-nav-progress {
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 50%;
+  width: 1px;
+  overflow: hidden;
+  background: rgba(232, 234, 246, 0.2);
+  transform: translateX(-50%);
+}
+
+.season-nav-progress > span {
+  display: block;
+  width: 100%;
+  background: var(--color-gold);
+  box-shadow: 0 0 0.55rem rgba(255, 217, 138, 0.7);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .season-section {
+    min-height: 122svh;
+    padding-right: max(5rem, calc(env(safe-area-inset-right) + 4rem));
+    padding-left: max(2.5rem, env(safe-area-inset-left));
+  }
+
+  .season-section-inner {
+    grid-template-columns: minmax(14rem, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .season-title {
+    font-size: clamp(3.2rem, 7.4vw, 5.5rem);
+  }
+
+  .season-map-panel {
+    padding: 1.2rem;
+  }
+
+  .constellation-map-button {
+    min-height: 14rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .season-section {
+    min-height: 148svh;
+    align-items: flex-start;
+    padding:
+      max(5.5rem, calc(env(safe-area-inset-top) + 4rem))
+      max(1rem, env(safe-area-inset-right))
+      max(8rem, calc(env(safe-area-inset-bottom) + 7rem))
+      max(1rem, env(safe-area-inset-left));
+  }
+
+  .season-section::before {
+    height: 8rem;
+  }
+
+  .season-section-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+  }
+
+  .season-copy {
+    padding-block: 0;
+  }
+
+  .season-eyebrow {
+    margin-bottom: 0.75rem;
+    font-size: 0.86rem;
+  }
+
+  .season-title {
+    font-size: clamp(3.4rem, 14vw, 5rem);
+  }
+
+  .season-intro {
+    max-width: 35rem;
+    margin-top: 0.9rem;
+    font-size: 1.08rem;
+    line-height: 1.58;
+  }
+
+  .season-months {
+    gap: 0.7rem;
+    margin-top: 1.1rem;
+    font-size: 0.95rem;
+  }
+
+  .season-months-mark {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .season-months strong {
+    font-size: 0.95rem;
+  }
+
+  .season-map-note {
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .season-map-panel {
+    padding: 1rem;
+    border-radius: 1.35rem;
+  }
+
+  .season-map-heading {
+    align-items: flex-start;
+    margin-bottom: 0.8rem;
+  }
+
+  .season-map-heading h3 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+
+  .season-map-count {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.82rem;
+  }
+
+  .constellation-grid {
+    gap: 0.55rem;
+  }
+
+  .constellation-map-button {
+    min-height: 13.8rem;
+    padding: 0.55rem 0.65rem 0.75rem;
+    border-radius: 1rem;
+  }
+
+  .constellation-map-art {
+    min-height: 7.2rem;
+  }
+
+  .constellation-svg {
+    height: clamp(7.2rem, 35vw, 9.5rem);
+  }
+
+  .constellation-map-name {
+    font-size: 0.98rem;
+  }
+
+  .constellation-map-alt {
+    font-size: 0.84rem;
+    -webkit-line-clamp: 2;
+  }
+
+  .constellation-tap-hint {
+    display: none;
+  }
+
+  .season-selection-note {
+    padding: 0.7rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .season-layer-near {
+    display: none;
+  }
+
+  .season-layer-horizon {
+    height: 8rem;
+    opacity: 0.62;
+  }
+
+  .season-nav-shell {
+    top: auto;
+    right: auto;
+    bottom: max(0.7rem, env(safe-area-inset-bottom));
+    left: 50%;
+    translate: -50% 0;
+    max-width: calc(100vw - 1rem);
+  }
+
+  .season-nav {
+    gap: 0.1rem;
+    padding: 0.28rem;
+    border-radius: 999px;
+  }
+
+  .season-nav-item {
+    min-width: 3.1rem;
+    min-height: 3.1rem;
+    padding: 0.25rem 0.45rem;
+  }
+
+  .season-nav-label {
+    font-size: 0.77rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .season-nav-item {
+    min-width: 2.7rem;
+    padding-inline: 0.3rem;
+  }
+
+  .season-nav-label {
+    font-size: 0.71rem;
+  }
+}
+
+@media (hover: none) {
+  .constellation-map-button:hover {
+    border-color: rgba(232, 234, 246, 0.15);
+    background-color: rgba(7, 12, 30, 0.45);
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .constellation-map-button,
+  .season-nav-item {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+  }
+}
